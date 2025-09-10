@@ -1,0 +1,31 @@
+import React, { useState } from 'react';
+
+function ProfileCard(props) {
+  const [likeCount, setLikeCount] = useState(0);
+
+  function handleLike() {
+    setLikeCount(likeCount + 1);
+  }
+
+  return (
+    <div style={{ border: '1px solid #ccc', padding: '16px', margin: '16px', width: '250px' }}>
+      <h2>{props.name}</h2>
+      <p>학번: {props.studentId}</p>
+      <p>전공: {props.major}</p>
+      <button onClick={handleLike}>
+        좋아요 {likeCount}
+      </button>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <h1>자기소개 카드</h1>
+      <ProfileCard name="전우진" studentId="2024108147" major="인공지능" />
+    </div>
+  );
+}
+
+export default App;
